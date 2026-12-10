@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Marina — A branding and digital marketing agency that helps small to mid-scale businesses grow by attracting targeted customers through campaign creation, social media management, and online growth strategies." />
+  <meta name="keywords" content="branding agency, digital marketing, social media management, brand strategy, campaign creation, business growth" />
+  <meta name="author" content="Marina Branding Agency" />
+  <meta property="og:title" content="Marina — Branding & Digital Marketing Agency" />
+  <meta property="og:description" content="We help small to mid-scale businesses grow by attracting targeted customers." />
+  <meta property="og:type" content="website" />
+  <title>Marina — Branding & Digital Marketing Agency</title>
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==============================
+       DESIGN TOKENS
+    ============================== */
+    :root {
+      --navy:        #0A1A3A;
+      --navy-light:  #0f2251;
+      --accent:      #FF5E3A;
+      --accent-2:    #FF7A4D;
+      --gold:        #C9A84C;
+      --cream:       #FFFAF6;
+      --soft:        #F5F3EF;
+      --muted:       rgba(10,26,58,0.55);
+      --border:      rgba(10,26,58,0.09);
+      --white:       #ffffff;
+
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --radius-sm:   8px;
+      --radius-md:   16px;
+      --radius-lg:   28px;
+      --radius-xl:   40px;
+
+      --shadow-soft: 0 20px 60px rgba(10,26,58,0.08);
+      --shadow-med:  0 30px 80px rgba(10,26,58,0.12);
+      --shadow-hard: 0 40px 100px rgba(10,26,58,0.18);
+    }
+
+    /* ==============================
+       GLOBAL RESET & BASE
+    ============================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--navy);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    section { overflow: hidden; }
+
+    /* ==============================
+       UTILITY CLASSES
+    ============================== */
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.68rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-family: var(--font-body);
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+    }
+    .section-eyebrow::before {
+      content: "";
+      width: 28px; height: 1.5px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--navy);
+    }
+    .section-title .accent { color: var(--accent); }
+    .section-title .gold   { color: var(--gold);   }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 580px;
+    }
+
+    .btn-marina-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 34px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+      box-shadow: 0 14px 40px rgba(255,94,58,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-marina-primary:hover {
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 22px 50px rgba(255,94,58,0.42);
+    }
+
+    .btn-marina-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 32px;
+      border-radius: var(--radius-lg);
+      background: transparent;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1.5px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    .btn-marina-outline:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: rgba(255,94,58,0.04);
+    }
+
+    .divider-line {
+      width: 48px; height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      border-radius: 2px;
+    }
+
+    /* Scroll-reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ==============================
+       NAVBAR
+    ============================== */
+    .main-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      transition: background 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+      padding: 4px 0;
+    }
+    .main-header.scrolled {
+      background: rgba(255,250,246,0.92);
+      backdrop-filter: blur(20px) saturate(130%);
+      box-shadow: 0 8px 32px rgba(10,26,58,0.07);
+    }
+
+    .navbar-brand-text {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.3px;
+    }
+    .navbar-brand-text span { color: var(--accent); }
+
+    .navbar-nav .nav-link {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--navy) !important;
+      padding: 8px 16px !important;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .navbar-nav .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: 2px; left: 16px;
+      width: 0; height: 1.5px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .nav-link.active::after { width: calc(100% - 32px); }
+    .navbar-nav .nav-link:hover { color: var(--accent) !important; }
+
+    .navbar-toggler {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+    }
+    .navbar-toggler:focus { box-shadow: none; }
+
+    /* ==============================
+       HERO
+    ============================== */
+    .hero-section {
+      min-height: 100vh;
+      background: var(--cream);
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding-top: 96px;
+      overflow: hidden;
+    }
+
+    /* Decorative blobs */
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .hero-blob-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,122,77,0.12), transparent 70%);
+      top: -100px; right: -100px;
+    }
+    .hero-blob-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(10,26,58,0.06), transparent 70%);
+      bottom: 50px; left: -80px;
+    }
+
+    /* Decorative grid pattern */
+    .hero-grid-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(10,26,58,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10,26,58,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,94,58,0.08);
+      border: 1px solid rgba(255,94,58,0.2);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow .dot {
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    .hero-headline {
+      font-size: clamp(3.4rem, 7vw, 6rem);
+      line-height: 1.02;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1.6rem;
+    }
+    .hero-headline .line-accent {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .hero-headline .line-stroke {
+      -webkit-text-stroke: 1.5px var(--navy);
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+    .hero-card-float {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-med);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .hero-card-float .icon-wrap {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .hero-stat-card {
+      position: absolute;
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      min-width: 160px;
+      box-shadow: var(--shadow-hard);
+    }
+    .hero-stat-card .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .hero-stat-card .stat-label {
+      font-size: 0.75rem;
+      opacity: 0.7;
+      margin-top: 4px;
+    }
+
+    .hero-main-img {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-hard);
+      background: linear-gradient(135deg, #0f2251, #1a3a6e);
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem;
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+    }
+    .hero-img-placeholder i { font-size: 3rem; margin-bottom: 1rem; color: var(--accent); }
+    .hero-img-placeholder p { font-size: 0.85rem; opacity: 0.7; }
+
+    /* ==============================
+       TICKER / MARQUEE
+    ============================== */
+    .ticker-section {
+      background: var(--navy);
+      padding: 16px 0;
+      overflow: hidden;
+    }
+    .ticker-inner {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+      animation: ticker-scroll 30s linear infinite;
+      width: max-content;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 40px;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      font-weight: 500;
+    }
+    .ticker-item .sep {
+      width: 4px; height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    @keyframes ticker-scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==============================
+       ABOUT / DICHOTOMY
+    ============================== */
+    .about-section {
+      padding: 7rem 0;
+      background: var(--soft);
+    }
+
+    .about-img-stack {
+      position: relative;
+      min-height: 420px;
+    }
+    .about-img-main, .about-img-accent {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .about-img-main {
+      background: linear-gradient(135deg, #1a2f5e, #0f2251);
+      min-height: 380px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 2rem;
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: -30px; right: -30px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      padding: 28px 32px;
+      color: #fff;
+      box-shadow: var(--shadow-med);
+    }
+    .about-img-accent .num {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .about-img-accent p { font-size: 0.8rem; opacity: 0.85; margin-top: 4px; }
+
+    .about-feature-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 20px;
+      border-radius: var(--radius-sm);
+      transition: background 0.3s;
+    }
+    .about-feature-item:hover { background: rgba(255,94,58,0.04); }
+    .about-feature-icon {
+      width: 48px; height: 48px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(255,94,58,0.12), rgba(255,122,77,0.06));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .about-feature-item h5 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .about-feature-item p { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+    /* Dichotomy cards */
+    .dichotomy-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 3rem 2.5rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+    }
+    .dichotomy-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-med);
+    }
+    .dichotomy-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      border-radius: 4px 0 0 4px;
+    }
+    .dichotomy-card.depth::before  { background: var(--navy); }
+    .dichotomy-card.daring::before { background: linear-gradient(180deg, var(--accent-2), var(--accent)); }
+
+    .dichotomy-card .card-num {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .dichotomy-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.8rem;
+    }
+    .dichotomy-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+    .dichotomy-card ul {
+      list-style: none;
+      padding: 0; margin: 0;
+    }
+    .dichotomy-card li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+    .dichotomy-card li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* ==============================
+       SERVICES
+    ============================== */
+    .services-section {
+      padding: 7rem 0;
+      background: var(--white);
+    }
+
+    .service-card {
+      background: var(--soft);
+      border-radius: var(--radius-md);
+      padding: 2.5rem 2rem;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid transparent;
+      transition: all 0.35s ease;
+      cursor: default;
+    }
+    .service-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--accent);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .service-card:hover {
+      background: #fff;
+      box-shadow: var(--shadow-med);
+      transform: translateY(-5px);
+    }
+    .service-card:hover::after { opacity: 1; }
+
+    .service-icon {
+      width: 60px; height: 60px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(255,94,58,0.1), rgba(255,122,77,0.05));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .service-card:hover .service-icon {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .service-card h4 {
+      font-size: 1.25rem;
+      margin-bottom: 0.7rem;
+    }
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+    .service-card .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .service-tag-chip {
+      font-size: 0.68rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(255,94,58,0.08);
+      border-radius: 100px;
+      padding: 3px 10px;
+    }
+
+    /* ==============================
+       BUSINESS WORKFLOW / HOW WE WORK
+    ============================== */
+    .workflow-section {
+      padding: 7rem 0;
+      background: var(--navy);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .workflow-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .workflow-section .section-title { color: #fff; }
+    .workflow-section .section-sub   { color: rgba(255,255,255,0.6); }
+
+    .workflow-step {
+      position: relative;
+      padding: 2rem;
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+      height: 100%;
+    }
+    .workflow-step:hover {
+      background: rgba(255,94,58,0.1);
+      border-color: rgba(255,94,58,0.3);
+      transform: translateY(-4px);
+    }
+
+    .workflow-step-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.08);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .workflow-step-icon {
+      width: 52px; height: 52px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,94,58,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+    .workflow-step h5 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+    .workflow-step p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+    }
+
+    /* Arrow connector (desktop) */
+    .workflow-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 1.4rem;
+      padding-top: 3rem;
+    }
+    @media (max-width: 991px) { .workflow-connector { display: none; } }
+
+    /* ==============================
+       PROCESS (MARINA METHOD)
+    ============================== */
+    .process-section {
+      padding: 7rem 0;
+      background: var(--soft);
+    }
+
+    .process-timeline {
+      position: relative;
+    }
+    .process-timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: var(--border);
+      transform: translateX(-50%);
+    }
+    @media (max-width: 767px) {
+      .process-timeline::before { left: 32px; }
+    }
+
+    .process-item {
+      display: grid;
+      grid-template-columns: 1fr 80px 1fr;
+      gap: 0;
+      margin-bottom: 4rem;
+      align-items: start;
+    }
+    .process-item.reverse .process-content { order: 3; text-align: left; }
+    .process-item.reverse .process-visual  { order: 1; }
+    .process-item.reverse .process-mid     { order: 2; }
+
+    .process-content {
+      padding: 0 3rem;
+    }
+    .process-item:not(.reverse) .process-content { text-align: right; padding-right: 3rem; padding-left: 0; }
+
+    .process-mid {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 8px;
+      z-index: 1;
+    }
+    .process-circle {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+    .process-item:hover .process-circle {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .process-content h4 {
+      font-size: 1.4rem;
+      margin-bottom: 0.6rem;
+    }
+    .process-content p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 0.8rem;
+    }
+    .process-meta-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .process-item:not(.reverse) .process-meta-chips { justify-content: flex-end; }
+    .process-chip {
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(255,94,58,0.07);
+      border-radius: 100px;
+      padding: 3px 10px;
+    }
+
+    .process-visual {
+      padding: 0 2rem;
+    }
+    .process-visual-inner {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a2f5e, #0f2251);
+      min-height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem;
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow 0.3s ease;
+    }
+    .process-item:hover .process-visual-inner { box-shadow: var(--shadow-med); }
+
+    /* Mobile process */
+    @media (max-width: 767px) {
+      .process-item {
+        grid-template-columns: 80px 1fr;
+        grid-template-rows: auto auto;
+      }
+      .process-content      { padding: 0 0 0 1rem !important; text-align: left !important; order: 2 !important; }
+      .process-meta-chips   { justify-content: flex-start !important; }
+      .process-mid          { order: 1 !important; grid-row: 1; }
+      .process-visual       { display: none; }
+      .process-item.reverse .process-content { order: 2; }
+      .process-item.reverse .process-mid     { order: 1; }
+      .process-item.reverse .process-visual  { display: none; }
+      .process-timeline::before { left: 27px; }
+    }
+
+    /* ==============================
+       WHY CHOOSE US
+    ============================== */
+    .why-section {
+      padding: 7rem 0;
+      background: #fff;
+    }
+
+    .why-big-stat {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 5rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .why-big-stat .accent { color: var(--accent); }
+
+    .why-feature {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .why-feature-icon {
+      width: 44px; height: 44px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .why-feature h6 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .why-feature p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+    .why-compare-table {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .why-compare-table .table {
+      margin: 0;
+    }
+    .why-compare-table thead {
+      background: var(--navy);
+      color: #fff;
+    }
+    .why-compare-table thead th {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 16px 20px;
+      border: none;
+    }
+    .why-compare-table tbody tr { border-bottom: 1px solid var(--border); }
+    .why-compare-table tbody tr:last-child { border: none; }
+    .why-compare-table tbody td {
+      padding: 14px 20px;
+      font-size: 0.88rem;
+      vertical-align: middle;
+    }
+    .why-compare-table .marina-col { background: rgba(255,94,58,0.04); }
+    .check-yes { color: #22c55e; font-size: 1.1rem; }
+    .check-no  { color: #ef4444; font-size: 1.1rem; }
+
+    /* ==============================
+       CASE STUDIES / PORTFOLIO
+    ============================== */
+    .portfolio-section {
+      padding: 7rem 0;
+      background: var(--soft);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .filter-pill {
+      padding: 8px 20px;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-body);
+      color: var(--navy);
+    }
+    .filter-pill:hover,
+    .filter-pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .case-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+      height: 100%;
+    }
+    .case-card.hidden {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+    }
+    .case-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-med);
+    }
+
+    .case-img {
+      height: 220px;
+      background: linear-gradient(135deg, #1a2f5e, #0f2251);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .case-img .case-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,26,58,0.5);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .case-card:hover .case-overlay { opacity: 1; }
+    .case-overlay a {
+      background: #fff;
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 10px 24px;
+      border-radius: 100px;
+    }
+
+    .case-body { padding: 1.8rem; }
+    .case-tag {
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .case-body h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .case-body p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+    .case-result {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .case-result-item .result-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .case-result-item .result-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* ==============================
+       TESTIMONIALS
+    ============================== */
+    .testimonials-section {
+      padding: 7rem 0;
+      background: var(--navy);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonials-section::before {
+      content: "\201C";
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: 40rem;
+      color: rgba(255,255,255,0.03);
+      top: -10rem; left: -3rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .testimonials-section .section-title { color: #fff; }
+    .testimonials-section .section-sub   { color: rgba(255,255,255,0.6); }
+
+    .testi-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-md);
+      padding: 2.5rem;
+      height: 100%;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .testi-card:hover {
+      background: rgba(255,94,58,0.08);
+      transform: translateY(-4px);
+    }
+
+    .testi-stars {
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+    .testi-quote {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 1.5rem;
+    }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testi-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .testi-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+    .testi-role {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ==============================
+       FAQ
+    ============================== */
+    .faq-section {
+      padding: 7rem 0;
+      background: var(--soft);
+    }
+
+    .faq-item {
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #fff;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: box-shadow 0.2s ease;
+    }
+    .faq-item:hover { box-shadow: var(--shadow-soft); }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      transition: color 0.2s;
+    }
+    .faq-q:hover { color: var(--accent); }
+    .faq-q .faq-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--soft);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      transition: background 0.2s ease, transform 0.3s ease;
+    }
+    .faq-item.open .faq-icon {
+      background: var(--accent);
+      color: #fff;
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      padding: 0 1.6rem;
+    }
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding: 0 1.6rem 1.4rem;
+    }
+    .faq-a p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    /* ==============================
+       BLOG / INSIGHTS
+    ============================== */
+    .blog-section {
+      padding: 7rem 0;
+      background: #fff;
+    }
+
+    .blog-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--soft);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+    }
+    .blog-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-med);
+    }
+    .blog-img {
+      height: 200px;
+      background: linear-gradient(135deg, #1a2f5e, #0f2251);
+      position: relative;
+      overflow: hidden;
+    }
+    .blog-img .blog-category {
+      position: absolute;
+      top: 16px; left: 16px;
+      font-size: 0.66rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-weight: 600;
+    }
+    .blog-img-inner {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.4);
+    }
+    .blog-body { padding: 1.8rem; }
+    .blog-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .blog-body h5 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+    }
+    .blog-body p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+    .blog-read-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+    .blog-read-link:hover { color: var(--accent); gap: 10px; }
+
+    /* ==============================
+       CONTACT
+    ============================== */
+    .contact-section {
+      padding: 7rem 0;
+      background: var(--soft);
+    }
+
+    .contact-info-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+    }
+    .contact-info-icon {
+      width: 50px; height: 50px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .contact-info-item h6 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .contact-info-item p { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+    .contact-form-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .contact-form-card .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+    }
+    .contact-form-card .form-control,
+    .contact-form-card .form-select {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--navy);
+      background: var(--soft);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .contact-form-card .form-control:focus,
+    .contact-form-card .form-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255,94,58,0.1);
+      background: #fff;
+    }
+    .contact-form-card textarea.form-control { resize: none; }
+
+    /* ==============================
+       FINAL CTA BANNER
+    ============================== */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--navy), #1a3a6e);
+      color: #fff;
+      padding: 6rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 120%, rgba(255,94,58,0.18), transparent);
+    }
+    .cta-banner h2 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    .cta-banner p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* ==============================
+       FOOTER
+    ============================== */
+    .site-footer {
+      background: #06101f;
+      color: rgba(255,255,255,0.75);
+      padding: 5rem 0 0;
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.8rem;
+    }
+    .footer-brand-name span { color: var(--accent); }
+
+    .footer-desc {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      max-width: 280px;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 1.5rem;
+    }
+    .footer-social {
+      display: flex;
+      gap: 10px;
+    }
+    .social-link {
+      width: 38px; height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+    .social-link:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .footer-col-title {
+      font-size: 0.68rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+    .footer-links {
+      list-style: none;
+      padding: 0; margin: 0;
+    }
+    .footer-links li { margin-bottom: 0.75rem; }
+    .footer-links a {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.55);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    .footer-newsletter-form {
+      display: flex;
+      gap: 8px;
+    }
+    .footer-newsletter-form input {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      color: #fff;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .footer-newsletter-form input::placeholder { color: rgba(255,255,255,0.35); }
+    .footer-newsletter-form input:focus { border-color: rgba(255,94,58,0.5); }
+    .footer-newsletter-form button {
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      border: none;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: var(--font-body);
+    }
+    .footer-newsletter-form button:hover { background: var(--accent-2); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin-top: 4rem;
+      padding: 1.4rem 0;
+    }
+    .footer-bottom p {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+      margin: 0;
+    }
+
+    /* ==============================
+       STATS BAR
+    ============================== */
+    .stats-bar {
+      background: var(--soft);
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-block { text-align: center; }
+    .stat-block .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .stat-block .stat-num .accent { color: var(--accent); }
+    .stat-block .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: 6px;
+    }
+    .stat-divider {
+      width: 1px;
+      background: var(--border);
+      align-self: stretch;
+    }
+    @media (max-width: 767px) { .stat-divider { display: none; } }
+
+    /* ==============================
+       MOBILE NAV ADJUSTMENTS
+    ============================== */
+    @media (max-width: 991px) {
+      .navbar-collapse {
+        background: var(--cream);
+        border-radius: var(--radius-md);
+        margin-top: 12px;
+        padding: 1rem;
+        box-shadow: var(--shadow-med);
+        border: 1px solid var(--border);
+      }
+      .navbar-collapse .btn-marina-primary {
+        display: inline-flex;
+        margin-top: 8px;
+      }
+    }
+
+    /* ==============================
+       MISC
+    ============================== */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .bg-soft   { background: var(--soft); }
+    .bg-cream  { background: var(--cream); }
+    .text-accent { color: var(--accent) !important; }
+
+    .rounded-marina { border-radius: var(--radius-md); }
+
+    /* Floating label for placeholder images */
+    .placeholder-img {
+      background: linear-gradient(135deg, #1a2f5e, #0f2251);
+      min-height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.4);
+      border-radius: var(--radius-sm);
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .placeholder-img i { font-size: 2rem; color: rgba(255,94,58,0.6); }
+    .placeholder-img span { font-size: 0.75rem; }
+
+    /* Noise grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    .custom-container{
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .custom-navbar{
+      width: 15%;
+    }
+
+  .hero-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+
+      background:
+        linear-gradient(
+          90deg,
+          rgba(255,255,255,0.01) 0%,
+          rgba(255,255,255,0.01) 35%,
+          rgba(255,255,255,0.01) 60%,
+          rgba(255,255,255,0.01) 100%
+        ),
+        url("assets/images/hero-3d-bg.jpg") top center / cover no-repeat;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- ==============================
+     NAVBAR
+============================== -->
+<header class="main-header" id="mainHeader">
+  <nav class="navbar navbar-expand-lg" aria-label="Main Navigation">
+    <div class="container custom-container">
+      <a class="navbar-brand custom-navbar" href="#home">
+        <img src="assets/images/no_bg.png" alt="Marina Branding Agency">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list" style="font-size:1.3rem;"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#workflow">How We Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#blog">Insights</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn-marina-primary">Start a Project <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+<!-- ==============================
+     HERO
+============================== -->
+<section class="hero-section" id="home">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-grid-pattern"></div>
+
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <!-- Left -->
+      <div class="col-lg-6 mb-5">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          Branding & Digital Marketing
+        </div>
+
+        <h1 class="hero-headline reveal">
+          <span class="d-block line-accent">Amplify Your Brand</span>
+          <span class="d-block ">Make It Unforgettable..</span>
+          <!-- <span class="d-block line-stroke">Unforgettable.</span> -->
+        </h1>
+
+      <!--   <p class="hero-sub reveal reveal-delay-1">
+          We help small to mid-scale businesses grow by attracting targeted customers through data-driven campaigns, bold branding, and ground-level strategy.
+        </p> -->
+
+        <div class="hero-cta-group reveal reveal-delay-2">
+          <a href="#contact" class="btn-marina-primary">
+            Get a Free Audit <i class="bi bi-arrow-right"></i>
+          </a>
+          <a href="#portfolio" class="btn-marina-outline">
+            <i class="bi bi-play-circle"></i> See Our Work
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Visual -->
+      <div class="col-lg-6 reveal reveal-delay-2">
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes float1 {
+    0%,100% { transform: translateY(0px); }
+    50%      { transform: translateY(-10px); }
+  }
+  @keyframes float2 {
+    0%,100% { transform: translateY(0px); }
+    50%      { transform: translateY(8px); }
+  }
+</style>
+
+
+<!-- ==============================
+     TICKER
+============================== -->
+<div class="ticker-section" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">Brand Strategy <span class="sep"></span></span>
+    <span class="ticker-item">Social Media Management <span class="sep"></span></span>
+    <span class="ticker-item">Campaign Creation <span class="sep"></span></span>
+    <span class="ticker-item">360° Market Analysis <span class="sep"></span></span>
+    <span class="ticker-item">Growth Marketing <span class="sep"></span></span>
+    <span class="ticker-item">Content Strategy <span class="sep"></span></span>
+    <span class="ticker-item">Performance Ads <span class="sep"></span></span>
+    <span class="ticker-item">Online Reputation <span class="sep"></span></span>
+    <!-- Duplicate for infinite loop -->
+    <span class="ticker-item">Brand Strategy <span class="sep"></span></span>
+    <span class="ticker-item">Social Media Management <span class="sep"></span></span>
+    <span class="ticker-item">Campaign Creation <span class="sep"></span></span>
+    <span class="ticker-item">360° Market Analysis <span class="sep"></span></span>
+    <span class="ticker-item">Growth Marketing <span class="sep"></span></span>
+    <span class="ticker-item">Content Strategy <span class="sep"></span></span>
+    <span class="ticker-item">Performance Ads <span class="sep"></span></span>
+    <span class="ticker-item">Online Reputation <span class="sep"></span></span>
+  </div>
+</div>
+
+
+<!-- ==============================
+     STATS BAR
+============================== -->
+<section class="stats-bar" id="stats">
+  <div class="container">
+    <div class="row g-4 align-items-center text-center">
+      <div class="col-6 col-md-3">
+        <div class="stat-block reveal">
+          <div class="stat-num"><span class="counter" data-target="200">0</span><span class="accent">+</span></div>
+          <div class="stat-lbl">Brands Transformed</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-block reveal reveal-delay-1">
+          <div class="stat-num"><span class="counter" data-target="98">0</span><span class="accent">%</span></div>
+          <div class="stat-lbl">Client Retention Rate</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-block reveal reveal-delay-2">
+          <div class="stat-num"><span class="accent">3.8</span>x</div>
+          <div class="stat-lbl">Average ROI Delivered</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-block reveal reveal-delay-3">
+          <div class="stat-num"><span class="counter" data-target="8">0</span><span class="accent">+</span></div>
+          <div class="stat-lbl">Years of Expertise</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==============================
+     ABOUT US
+============================== -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <!-- Visual -->
+      <div class="col-lg-5 reveal">
+        <div class="about-img-stack">
+          <div class="about-img-main">
+            <div style="text-align:center; color:rgba(255,255,255,0.5);">
+              <i class="bi bi-building" style="font-size:3rem; color:rgba(255,94,58,0.6);"></i>
+              <p style="font-size:0.8rem; margin-top:0.5rem;">Agency photo here<br><small>Recommended: 600×500px</small></p>
+            </div>
+          </div>
+          <div class="about-img-accent">
+            <div class="num">12</div>
+            <p>Industries Served</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="col-lg-7 reveal reveal-delay-1">
+        <div class="section-eyebrow">About Marina</div>
+        <h2 class="section-title">We Don't Just Market.<br>We <span class="accent">Transform</span> Businesses.</h2>
+        <p class="section-sub mb-4">
+          Marina is a branding and digital marketing agency founded on the belief that every business — no matter how small — deserves a powerful market presence. We combine strategic depth with bold creative execution.
+        </p>
+
+        <div class="row g-0">
+          <div class="col-12 mb-1">
+            <div class="about-feature-item">
+              <div class="about-feature-icon"><i class="bi bi-bullseye"></i></div>
+              <div>
+                <h5>Our Mission</h5>
+                <p>Empower small and mid-scale businesses to compete with industry giants through targeted, data-backed branding and marketing strategies.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 mb-1">
+            <div class="about-feature-item">
+              <div class="about-feature-icon"><i class="bi bi-eye"></i></div>
+              <div>
+                <h5>Our Vision</h5>
+                <p>To be the most trusted growth partner for emerging businesses across every industry — where strategy meets creativity.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="about-feature-item">
+              <div class="about-feature-icon"><i class="bi bi-heart-pulse"></i></div>
+              <div>
+                <h5>Our Story</h5>
+                <p>Born from frustration with agencies that over-promised and under-delivered, Marina was built on transparency, measurable results, and genuine partnership.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dichotomy Cards -->
+    <div class="row g-4 mt-5">
+      <div class="col-12">
+        <div class="section-eyebrow">The Marina Dichotomy</div>
+        <h2 class="section-title" style="max-width:560px;">Proven Wisdom Meets <span class="accent">Bold Innovation</span></h2>
+      </div>
+      <div class="col-md-6 reveal">
+        <div class="dichotomy-card depth">
+          <div class="card-num">01</div>
+          <span style="display:block; font-size:0.68rem; letter-spacing:3px; text-transform:uppercase; opacity:0.5; margin-bottom:0.8rem; font-weight:500;">Depth & Heritage</span>
+          <h3>Built to Endure</h3>
+          <p>Veteran strategists with years of experience across rebrands, competitive markets, and market-defining campaigns.</p>
+          <ul>
+            <li>Market Archaeology & Competitive Forensics</li>
+            <li>Brand Architecture & Positioning</li>
+            <li>Cultural Context & Audience Mapping</li>
+            <li>Craft Precision & Execution Excellence</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6 reveal reveal-delay-1">
+        <div class="dichotomy-card daring">
+          <div class="card-num">02</div>
+          <span style="display:block; font-size:0.68rem; letter-spacing:3px; text-transform:uppercase; opacity:0.5; margin-bottom:0.8rem; font-weight:500;">Daring & Innovation</span>
+          <h3>Designed to Disrupt</h3>
+          <p>New-generation thinkers who challenge assumptions and bring perspectives from technology, culture, psychology, and art.</p>
+          <ul>
+            <li>Provocative Ideation & Future Forecasting</li>
+            <li>Digital-First & Platform Thinking</li>
+            <li>Cultural Trendspotting & Social Dynamics</li>
+            <li>Experimental Design & Boundary-Pushing Concepts</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==============================
+     SERVICES
+============================== -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-6 reveal">
+        <div class="section-eyebrow">What We Do</div>
+        <h2 class="section-title">Services That Drive <span class="accent">Real Growth</span></h2>
+      </div>
+      <div class="col-lg-6 reveal reveal-delay-1 d-flex align-items-end">
+        <p class="section-sub">Every service we offer is built around one goal: getting your business measurable, sustainable growth in a crowded market.</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-4 reveal">
+        <div class="service-card">
+          <div class="service-icon"><i class="bi bi-megaphone"></i></div>
+          <h4>Campaign Creation</h4>
+          <p>Full-funnel marketing campaigns crafted from scratch — from strategy and creative to launch and optimization.</p>
+          <div class="service-tags">
+            <span class="service-tag-chip">Ad Creative</span>
+            <span class="service-tag-chip">Copywriting</span>
+            <span class="service-tag-chip">A/B Testing</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 reveal reveal-delay-1">
+        <div class="service-card">
+          <div class="service-icon"><i class="bi bi-phone"></i></div>
+          <h4>Social Media Management</h4>
+          <p>End-to-end social media handling — content calendars, community management, and growth strategy across all platforms.</p>
+          <div class="service-tags">
+            <span class="service-tag-chip">Instagram</span>
+            <span class="service-tag-chip">LinkedIn</span>
+            <span class="service-tag-chip">Facebook</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 reveal reveal-delay-2">
+        <div class="service-card">
+          <div class="service-icon"><i class="bi bi-palette2"></i></div>
+          <h4>Brand Identity & Design</h4>
+          <p>From logo to language — we build cohesive brand identities that make your business instantly recognizable and trusted.</p>
+          <div class="service-tags">
+            <span class="service-tag-chip">Logo Design</span>
+            <span class="service-tag-chip">Brand Guide</span>
+            <span class="service-tag-chip">Visual Identity</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 reveal reveal-delay-1">
+        <div class="service-card">
+          <div class="service-icon"><i class="bi bi-bar-chart-line"></i></div>
+          <h4>Performance Marketing</h4>
+          <p>ROI-focused paid advertising across Google, Meta, and beyond — every rupee spent is tracked and optimized.</p>
+          <div class="service-tags">
+            <span class="service-tag-chip">Google Ads</span>
+            <span class="service-tag-chip">Meta Ads</span>
+            <span class="service-tag-chip">Retargeting</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 reveal reveal-delay-2">
+        <div class="service-card">
+          <div class="service-icon"><i class="bi bi-search"></i></div>
+          <h4>SEO & Content Strategy</h4>
+          <p>Build organic visibility and authority through smart keyword strategy, quality content, and technical SEO.</p>
+          <div class="service-tags">
+            <span class="service-tag-chip">On-Page SEO</span>
+            <span class="service-tag-chip">Content Plan</span>
+            <span class="service-tag-chip">Link Building</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4 reveal reveal-delay-3">
+        <div class="service-card">
+          <div class="service-icon"><i class="bi bi-graph-up"></i></div>
+          <h4>Online Growth Strategy</h4>
+          <p>Holistic digital growth roadmaps — combining all channels and touchpoints into one unified, measurable strategy.</p>
+          <div class="service-tags">
+            <span class="service-tag-chip">Growth Audit</span>
+            <span class="service-tag-chip">Roadmap</span>
+            <span class="service-tag-chip">Analytics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==============================
+     BUSINESS WORKFLOW
+============================== -->
+<section class="workflow-section" id="workflow">
+  <div class="container position-relative" style="z-index:1;">
+    <div class="row mb-5">
+      <div class="col-lg-6 reveal">
+        <div class="section-eyebrow" style="color:rgba(255,94,58,0.9);">How We Work</div>
+        <h2 class="section-title">Our 6-Step Growth <span style="color:var(--accent);">Blueprint</span></h2>
+      </div>
+      <div class="col-lg-6 d-flex align-items-end reveal reveal-delay-1">
+        <p class="section-sub">A structured, proven workflow that turns business challenges into market opportunities — every time.</p>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <!-- Step 1 -->
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="workflow-step">
+          <div class="workflow-step-num">01</div>
+          <div class="workflow-step-icon"><i class="bi bi-person-lines-fill"></i></div>
+          <h5>Understand Your Business</h5>
+          <p>We begin by deeply understanding your business model, target market, competitors, and current positioning through discovery sessions.</p>
+        </div>
+      </div>
+
+      <!-- Arrow -->
+      <div class="col-lg-auto d-none d-lg-flex align-items-center">
+        <div class="workflow-connector"><i class="bi bi-arrow-right"></i></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+        <div class="workflow-step">
+          <div class="workflow-step-num">02</div>
+          <div class="workflow-step-icon"><i class="bi bi-compass"></i></div>
+          <h5>360° Market Analysis</h5>
+          <p>We perform comprehensive analysis — market trends, audience behavior, competitor strategies, and digital footprint mapping.</p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+        <div class="workflow-step">
+          <div class="workflow-step-num">03</div>
+          <div class="workflow-step-icon"><i class="bi bi-geo-alt"></i></div>
+          <h5>Ground-Level Problem Identification</h5>
+          <p>We go beyond surface metrics to uncover the real blockers — why customers aren't converting and what's holding you back.</p>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+        <div class="workflow-step">
+          <div class="workflow-step-num">04</div>
+          <div class="workflow-step-icon"><i class="bi bi-tools"></i></div>
+          <h5>Gap Analysis & Fix Weaknesses</h5>
+          <p>We identify gaps in your brand, messaging, funnel, and digital presence — then systematically address each one with precision.</p>
+        </div>
+      </div>
+
+      <!-- Arrow -->
+      <div class="col-lg-auto d-none d-lg-flex align-items-center">
+        <div class="workflow-connector"><i class="bi bi-arrow-right"></i></div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+        <div class="workflow-step">
+          <div class="workflow-step-num">05</div>
+          <div class="workflow-step-icon"><i class="bi bi-lightning-charge"></i></div>
+          <h5>Execute Targeted Campaigns</h5>
+          <p>Precision-targeted campaigns across the right channels — designed to attract your ideal customers and maximize every spend.</p>
+        </div>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-3">
+        <div class="workflow-step">
+          <div class="workflow-step-num">06</div>
+          <div class="workflow-step-icon"><i class="bi bi-trophy"></i></div>
+          <h5>Growth & Market Presence</h5>
+          <p>We help you achieve measurable growth, strong market visibility, and a brand that commands respect in your industry.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA inside -->
+    <div class="text-center mt-5 reveal">
+      <p style="color:rgba(255,255,255,0.5); font-size:0.9rem; margin-bottom:1.5rem;">Ready to see this process work for your business?</p>
+      <a href="#contact" class="btn-marina-primary">Start Your Growth Journey <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==============================
+     PROCESS (MARINA METHOD — VISUAL)
+============================== -->
+<section class="process-section" id="process">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-7 reveal">
+        <div class="section-eyebrow">The Marina Method</div>
+        <h2 class="section-title">Strategy. Execution. <span class="accent">Results.</span></h2>
+        <p class="section-sub">A structured yet flexible process that balances strategic depth with creative courage — from discovery to launch.</p>
+      </div>
+    </div>
+
+    <div class="process-timeline">
+      <!-- Step 01 -->
+      <div class="process-item reveal">
+        <div class="process-content" style="text-align:right; padding-right:3rem;">
+          <h4>Discover</h4>
+          <p>We begin with deep research — uncovering truths about your market, audience, and brand potential. This is where clarity replaces assumption.</p>
+          <div class="process-meta-chips justify-content-end">
+            <span class="process-chip">Research</span>
+            <span class="process-chip">Brand Audit</span>
+            <span class="process-chip">Market Intelligence</span>
+          </div>
+        </div>
+        <div class="process-mid">
+          <div class="process-circle">01</div>
+        </div>
+        <div class="process-visual">
+          <div class="process-visual-inner">
+            <div style="text-align:center;">
+              <i class="bi bi-search" style="font-size:2rem; color:rgba(255,94,58,0.6); display:block; margin-bottom:0.5rem;"></i>
+              <span style="font-size:0.75rem;">Discovery Phase</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 02 -->
+      <div class="process-item reverse reveal">
+        <div class="process-visual">
+          <div class="process-visual-inner">
+            <div style="text-align:center;">
+              <i class="bi bi-lightbulb" style="font-size:2rem; color:rgba(255,94,58,0.6); display:block; margin-bottom:0.5rem;"></i>
+              <span style="font-size:0.75rem;">Challenge Phase</span>
+            </div>
+          </div>
+        </div>
+        <div class="process-mid">
+          <div class="process-circle">02</div>
+        </div>
+        <div class="process-content" style="text-align:left; padding-left:3rem;">
+          <h4>Challenge</h4>
+          <p>Ideas are pushed past comfort. We question conventions, explore tension, and define a brand direction that feels both bold and inevitable.</p>
+          <div class="process-meta-chips">
+            <span class="process-chip">Ideation</span>
+            <span class="process-chip">Concept Dev</span>
+            <span class="process-chip">Creative Direction</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 03 -->
+      <div class="process-item reveal">
+        <div class="process-content" style="text-align:right; padding-right:3rem;">
+          <h4>Realize</h4>
+          <p>Strategy meets execution. We craft systems, identities, and experiences with obsessive attention to detail — then launch with intent.</p>
+          <div class="process-meta-chips justify-content-end">
+            <span class="process-chip">Identity</span>
+            <span class="process-chip">Digital</span>
+            <span class="process-chip">Launch & Evolution</span>
+          </div>
+        </div>
+        <div class="process-mid">
+          <div class="process-circle">03</div>
+        </div>
+        <div class="process-visual">
+          <div class="process-visual-inner">
+            <div style="text-align:center;">
+              <i class="bi bi-rocket-takeoff" style="font-size:2rem; color:rgba(255,94,58,0.6); display:block; margin-bottom:0.5rem;"></i>
+              <span style="font-size:0.75rem;">Realize & Launch</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==============================
+     WHY CHOOSE US
+============================== -->
+<section class="why-section" id="why">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 reveal">
+        <div class="section-eyebrow">Why Marina</div>
+        <h2 class="section-title">The Agency That <span class="accent">Actually</span> Delivers.</h2>
+        <p class="section-sub mb-4">We're not another agency that produces beautiful decks and disappears. We roll up our sleeves and get results — measurable, documented, proven.</p>
+
+        <div class="why-feature">
+          <div class="why-feature-icon"><i class="bi bi-shield-check"></i></div>
+          <div>
+            <h6>No Vanity Metrics</h6>
+            <p>We track what matters — leads, revenue, customer acquisition. Not just likes and impressions.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-icon"><i class="bi bi-diagram-3"></i></div>
+          <div>
+            <h6>Ground-Level Strategy</h6>
+            <p>We immerse ourselves in your market — talking to your customers, studying your competitors, understanding your reality.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-icon"><i class="bi bi-arrow-repeat"></i></div>
+          <div>
+            <h6>Continuous Optimization</h6>
+            <p>Every campaign is monitored, tested, and improved weekly. We don't set-and-forget — we iterate until we win.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-icon"><i class="bi bi-chat-heart"></i></div>
+          <div>
+            <h6>True Partnership</h6>
+            <p>Direct access to your strategist. No junior handoffs, no account manager walls. Your success is our success.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 reveal reveal-delay-1">
+        <div class="why-compare-table">
+          <table class="table table-borderless mb-0">
+            <thead>
+              <tr>
+                <th>What You Get</th>
+                <th class="marina-col text-accent">Marina</th>
+                <th>Typical Agency</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ground-level business audit</td>
+                <td class="marina-col text-center"><i class="bi bi-check-circle-fill check-yes"></i></td>
+                <td class="text-center"><i class="bi bi-x-circle-fill check-no"></i></td>
+              </tr>
+              <tr>
+                <td>360° competitor analysis</td>
+                <td class="marina-col text-center"><i class="bi bi-check-circle-fill check-yes"></i></td>
+                <td class="text-center"><i class="bi bi-x-circle-fill check-no"></i></td>
+              </tr>
+              <tr>
+                <td>Dedicated strategist access</td>
+                <td class="marina-col text-center"><i class="bi bi-check-circle-fill check-yes"></i></td>
+                <td class="text-center"><i class="bi bi-dash-circle check-no" style="color:#6b7280;"></i></td>
+              </tr>
+              <tr>
+                <td>Weekly performance reports</td>
+                <td class="marina-col text-center"><i class="bi bi-check-circle-fill check-yes"></i></td>
+                <td class="text-center"><i class="bi bi-check-circle-fill check-yes"></i></td>
+              </tr>
+              <tr>
+                <td>Revenue-focused KPIs</td>
+                <td class="marina-col text-center"><i class="bi bi-check-circle-fill check-yes"></i></td>
+                <td class="text-center"><i class="bi bi-x-circle-fill check-no"></i></td>
+              </tr>
+              <tr>
+                <td>Transparent pricing</td>
+                <td class="marina-col text-center"><i class="bi bi-check-circle-fill check-yes"></i></td>
+                <td class="text-center"><i class="bi bi-x-circle-fill check-no"></i></td>
+              </tr>
+              <tr>
+                <td>No long-term lock-in</td>
+                <td class="marina-col text-center"><i class="bi bi-check-circle-fill check-yes"></i></td>
+                <td class="text-center"><i class="bi bi-x-circle-fill check-no"></i></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==============================
+     PORTFOLIO / CASE STUDIES
+============================== -->
+<section class="portfolio-section" id="portfolio">
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-lg-6 reveal">
+        <div class="section-eyebrow">Our Work</div>
+        <h2 class="section-title">Brands That <span class="accent">Transcend</span></h2>
+      </div>
+      <div class="col-lg-6 d-flex align-items-end justify-content-lg-end reveal reveal-delay-1">
+        <a href="#contact" class="btn-marina-outline">View All Projects <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="filter-bar reveal">
+      <button class="filter-pill active" data-cat="all">All Projects</button>
+      <button class="filter-pill" data-cat="branding">Branding</button>
+      <button class="filter-pill" data-cat="digital">Digital Marketing</button>
+      <button class="filter-pill" data-cat="social">Social Media</button>
+      <button class="filter-pill" data-cat="growth">Growth Strategy</button>
+    </div>
+
+    <div class="row g-4" id="caseGrid">
+      <div class="col-md-6 col-lg-4 reveal case-col" data-cat="branding">
+        <div class="case-card">
+          <div class="case-img" style="background: linear-gradient(135deg, #1a2f5e, #0f3a8a);">
+            <div class="case-overlay"><a href="#">View Case Study</a></div>
+            <i class="bi bi-bank2" style="font-size:3rem; color:rgba(255,255,255,0.2);"></i>
+          </div>
+          <div class="case-body">
+            <span class="case-tag">Branding</span>
+            <h4>Veridian Bank</h4>
+            <p>Reimagining a century-old institution for a digital-first future — new identity, tone, and product design.</p>
+            <div class="case-result">
+              <div class="case-result-item">
+                <div class="result-num">+187%</div>
+                <div class="result-label">Brand Awareness</div>
+              </div>
+              <div class="case-result-item">
+                <div class="result-num">2.4x</div>
+                <div class="result-label">App Signups</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-1 case-col" data-cat="digital">
+        <div class="case-card">
+          <div class="case-img" style="background: linear-gradient(135deg, #0f3a1a, #1a6e2f);">
+            <div class="case-overlay"><a href="#">View Case Study</a></div>
+            <i class="bi bi-cpu" style="font-size:3rem; color:rgba(255,255,255,0.2);"></i>
+          </div>
+          <div class="case-body">
+            <span class="case-tag">Digital Marketing</span>
+            <h4>Aether Tech</h4>
+            <p>Building a bold identity and lead generation engine for a next-generation quantum technology startup.</p>
+            <div class="case-result">
+              <div class="case-result-item">
+                <div class="result-num">+320%</div>
+                <div class="result-label">Inbound Leads</div>
+              </div>
+              <div class="case-result-item">
+                <div class="result-num">4.1x</div>
+                <div class="result-label">ROAS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-2 case-col" data-cat="growth">
+        <div class="case-card">
+          <div class="case-img" style="background: linear-gradient(135deg, #3a1a0f, #6e2f1a);">
+            <div class="case-overlay"><a href="#">View Case Study</a></div>
+            <i class="bi bi-building-check" style="font-size:3rem; color:rgba(255,255,255,0.2);"></i>
+          </div>
+          <div class="case-body">
+            <span class="case-tag">Growth Strategy</span>
+            <h4>Montclair Estate</h4>
+            <p>Modernizing luxury hospitality while honoring 200 years of legacy — through digital and brand transformation.</p>
+            <div class="case-result">
+              <div class="case-result-item">
+                <div class="result-num">+210%</div>
+                <div class="result-label">Bookings</div>
+              </div>
+              <div class="case-result-item">
+                <div class="result-num">3.7x</div>
+                <div class="result-label">Revenue</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal case-col" data-cat="social">
+        <div class="case-card">
+          <div class="case-img" style="background: linear-gradient(135deg, #2e1a5e, #6e3aaa);">
+            <div class="case-overlay"><a href="#">View Case Study</a></div>
+            <i class="bi bi-shop" style="font-size:3rem; color:rgba(255,255,255,0.2);"></i>
+          </div>
+          <div class="case-body">
+            <span class="case-tag">Social Media</span>
+            <h4>Bloom Retail Co.</h4>
+            <p>Turning a local boutique into a regional social media powerhouse with 80K+ engaged followers in 6 months.</p>
+            <div class="case-result">
+              <div class="case-result-item">
+                <div class="result-num">80K+</div>
+                <div class="result-label">Followers Gained</div>
+              </div>
+              <div class="case-result-item">
+                <div class="result-num">+145%</div>
+                <div class="result-label">Store Revenue</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-1 case-col" data-cat="branding">
+        <div class="case-card">
+          <div class="case-img" style="background: linear-gradient(135deg, #1a3a2e, #0f6e4a);">
+            <div class="case-overlay"><a href="#">View Case Study</a></div>
+            <i class="bi bi-heart-pulse-fill" style="font-size:3rem; color:rgba(255,255,255,0.2);"></i>
+          </div>
+          <div class="case-body">
+            <span class="case-tag">Branding</span>
+            <h4>VitaCare Clinics</h4>
+            <p>Full brand overhaul for a healthcare chain — new visual identity, patient journey redesign, and digital presence.</p>
+            <div class="case-result">
+              <div class="case-result-item">
+                <div class="result-num">+95%</div>
+                <div class="result-label">Patient Trust Score</div>
+              </div>
+              <div class="case-result-item">
+                <div class="result-num">3x</div>
+                <div class="result-label">New Appointments</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-2 case-col" data-cat="digital">
+        <div class="case-card">
+          <div class="case-img" style="background: linear-gradient(135deg, #3a2a0f, #8a5e1a);">
+            <div class="case-overlay"><a href="#">View Case Study</a></div>
+            <i class="bi bi-mortarboard-fill" style="font-size:3rem; color:rgba(255,255,255,0.2);"></i>
+          </div>
+          <div class="case-body">
+            <span class="case-tag">Digital Marketing</span>
+            <h4>LearnPath Academy</h4>
+            <p>Scaling an ed-tech startup from 200 to 12,000 students through targeted performance marketing and SEO.</p>
+            <div class="case-result">
+              <div class="case-result-item">
+                <div class="result-num">60x</div>
+                <div class="result-label">Student Growth</div>
+              </div>
+              <div class="case-result-item">
+                <div class="result-num">4.8x</div>
+                <div class="result-label">Revenue ROAS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==============================
+     TESTIMONIALS
+============================== -->
+<section class="testimonials-section" id="testimonials">
+  <div class="container position-relative" style="z-index:1;">
+    <div class="row mb-5">
+      <div class="col-lg-6 reveal">
+        <div class="section-eyebrow" style="color:rgba(255,94,58,0.9);">Client Stories</div>
+        <h2 class="section-title">What Our Clients <span style="color:var(--accent);">Say</span></h2>
+      </div>
+      <div class="col-lg-6 d-flex align-items-end reveal reveal-delay-1">
+        <p class="section-sub">Real results from real businesses. No cherry-picking — every client we work with is a success story.</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Marina didn't just rebrand us — they helped us understand who we really are and who we serve. Our sales doubled in 4 months. Absolutely game-changing."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">RK</div>
+            <div>
+              <div class="testi-name">Rajesh Kumar</div>
+              <div class="testi-role">Founder, Veridian Bank</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"The 360° analysis Marina did for us revealed problems we didn't even know we had. Then they fixed them. Our leads went from 50/month to 320/month."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">SP</div>
+            <div>
+              <div class="testi-name">Sneha Patel</div>
+              <div class="testi-role">CEO, Aether Tech</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Finally an agency that speaks plain language and shows real numbers. Marina's social media strategy grew our following from 800 to 80K in 6 months."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">AM</div>
+            <div>
+              <div class="testi-name">Arjun Mehta</div>
+              <div class="testi-role">Owner, Bloom Retail Co.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"What impressed me most was the ground-level approach. They actually visited our location, spoke to our customers, and designed a strategy around reality — not assumptions."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">DT</div>
+            <div>
+              <div class="testi-name">Dr. Divya Tiwari</div>
+              <div class="testi-role">Director, VitaCare Clinics</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"We tried 3 agencies before Marina. The difference? They actually track revenue, not vanity metrics. Our course enrollments went from 200 to 12,000 students."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">VS</div>
+            <div>
+              <div class="testi-name">Vikram Sharma</div>
+              <div class="testi-role">Founder, LearnPath Academy</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"The Marina team became an extension of our own. They understood our legacy brand and modernized it without losing the soul. Bookings are up 210%."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">NR</div>
+            <div>
+              <div class="testi-name">Nadia Rousseau</div>
+              <div class="testi-role">MD, Montclair Estate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==============================
+     FAQ
+============================== -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5 reveal">
+        <div class="section-eyebrow">FAQ</div>
+        <h2 class="section-title">Questions We Hear <span class="accent">Often</span></h2>
+        <p class="section-sub mb-4">If your question isn't here, just reach out — we'll answer within 24 hours.</p>
+        <a href="#contact" class="btn-marina-primary">Ask Us Anything <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="col-lg-7 reveal reveal-delay-1">
+        <div class="faq-list mt-4 mt-lg-0">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              How long does it take to see results?
+              <span class="faq-icon"><i class="bi bi-plus"></i></span>
+            </button>
+            <div class="faq-a">
+              <p>Most clients see meaningful improvements in brand visibility and lead quality within 30–60 days. Revenue impact typically becomes clear within 3–6 months, depending on the industry and starting point. We set honest expectations from day one.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Do you work with small businesses or only large companies?
+              <span class="faq-icon"><i class="bi bi-plus"></i></span>
+            </button>
+            <div class="faq-a">
+              <p>We specialize in small to mid-scale businesses. Our entire process is built around helping emerging businesses compete effectively — not just manage their presence. If you're a solopreneur or a 50-person company, we're built for you.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              What's included in the free business audit?
+              <span class="faq-icon"><i class="bi bi-plus"></i></span>
+            </button>
+            <div class="faq-a">
+              <p>Our free audit includes a review of your current brand positioning, digital footprint, top 3 competitors, and one key growth opportunity. It takes about 45 minutes and gives you actionable insights regardless of whether you work with us.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              How are you different from other digital marketing agencies?
+              <span class="faq-icon"><i class="bi bi-plus"></i></span>
+            </button>
+            <div class="faq-a">
+              <p>Three things set us apart: (1) We start with a ground-level understanding of your real business problems — not just surface metrics. (2) We track revenue, not likes. (3) You work directly with your strategist — no junior handoffs.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Do you require long-term contracts?
+              <span class="faq-icon"><i class="bi bi-plus"></i></span>
+            </button>
+            <div class="faq-a">
+              <p>No. We believe our results should keep you, not contracts. We offer monthly retainers with a 30-day notice period. Most clients stay 12+ months because of the results, not because they're locked in.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              What industries do you serve?
+              <span class="faq-icon"><i class="bi bi-plus"></i></span>
+            </button>
+            <div class="faq-a">
+              <p>We've worked across 12+ industries including retail, healthcare, fintech, education, hospitality, real estate, food & beverage, and professional services. Our process adapts to any industry — the fundamentals of growth are universal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==============================
+     BLOG / INSIGHTS
+============================== -->
+<section class="blog-section" id="blog">
+  <div class="container">
+    <div class="row mb-5 align-items-end">
+      <div class="col-lg-6 reveal">
+        <div class="section-eyebrow">Insights</div>
+        <h2 class="section-title">Marketing Intelligence <span class="accent">Hub</span></h2>
+      </div>
+      <div class="col-lg-6 d-flex justify-content-lg-end reveal reveal-delay-1">
+        <a href="#" class="btn-marina-outline">Read All Articles <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="blog-card">
+          <div class="blog-img">
+            <div class="blog-category">Branding</div>
+            <div class="blog-img-inner"><i class="bi bi-file-earmark-richtext" style="font-size:2rem;"></i></div>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span><i class="bi bi-calendar3"></i> Mar 28, 2026</span>
+              <span>·</span>
+              <span>5 min read</span>
+            </div>
+            <h5>Why Small Businesses Lose to Big Brands (And How to Fight Back)</h5>
+            <p>The perception gap is real — but it's closeable. Here's the framework we use to level the playing field.</p>
+            <a href="#" class="blog-read-link">Read Article <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+        <div class="blog-card">
+          <div class="blog-img">
+            <div class="blog-category">Social Media</div>
+            <div class="blog-img-inner"><i class="bi bi-phone" style="font-size:2rem;"></i></div>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span><i class="bi bi-calendar3"></i> Mar 15, 2026</span>
+              <span>·</span>
+              <span>7 min read</span>
+            </div>
+            <h5>The 2026 Social Media Playbook: What's Working Right Now</h5>
+            <p>Algorithms changed. Content formats evolved. Here's what's actually driving engagement and reach in 2026.</p>
+            <a href="#" class="blog-read-link">Read Article <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+        <div class="blog-card">
+          <div class="blog-img">
+            <div class="blog-category">Growth</div>
+            <div class="blog-img-inner"><i class="bi bi-graph-up-arrow" style="font-size:2rem;"></i></div>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span><i class="bi bi-calendar3"></i> Feb 28, 2026</span>
+              <span>·</span>
+              <span>6 min read</span>
+            </div>
+            <h5>360° Market Analysis: The Tool Every Business Owner Needs</h5>
+            <p>Most businesses only analyze their top competitors. Here's why that's costing you market share — and what to do instead.</p>
+            <a href="#" class="blog-read-link">Read Article <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==============================
+     CONTACT
+============================== -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-7 reveal">
+        <div class="section-eyebrow">Get In Touch</div>
+        <h2 class="section-title">Ready to Grow? <span class="accent">Let's Talk.</span></h2>
+        <p class="section-sub">Tell us about your business. We'll share honest insights and — if we're a fit — a custom roadmap for your growth.</p>
+      </div>
+    </div>
+
+    <div class="row g-5">
+      <!-- Info -->
+      <div class="col-lg-4 reveal">
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div>
+            <h6>Our Office</h6>
+            <p>Marina House, 14B MG Road,<br>Chennai, Tamil Nadu 600034</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-envelope-fill"></i></div>
+          <div>
+            <h6>Email Us</h6>
+            <p>hello@marinaagency.in<br>new projects in 24 hrs</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-telephone-fill"></i></div>
+          <div>
+            <h6>Call Us</h6>
+            <p>+91 98400 00000<br>Mon–Sat, 9am – 6pm IST</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-clock-fill"></i></div>
+          <div>
+            <h6>Response Time</h6>
+            <p>We reply within 24 hours.<br>Urgent? Call directly.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="col-lg-8 reveal reveal-delay-1">
+        <div class="contact-form-card">
+          <h4 class="mb-4" style="font-size:1.4rem;">Get Your Free Brand Audit</h4>
+          <form id="contactForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="fname">First Name *</label>
+                <input type="text" class="form-control" id="fname" placeholder="Rajesh" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="lname">Last Name *</label>
+                <input type="text" class="form-control" id="lname" placeholder="Kumar" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="email">Business Email *</label>
+                <input type="email" class="form-control" id="email" placeholder="hello@yourbusiness.com" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="phone">Phone Number</label>
+                <input type="tel" class="form-control" id="phone" placeholder="+91 98400 00000" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="business">Business Name *</label>
+                <input type="text" class="form-control" id="business" placeholder="Your Business Name" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="service">Service Interested In</label>
+                <select class="form-select" id="service">
+                  <option value="" disabled selected>Select a service...</option>
+                  <option>Campaign Creation</option>
+                  <option>Social Media Management</option>
+                  <option>Brand Identity & Design</option>
+                  <option>Performance Marketing</option>
+                  <option>SEO & Content Strategy</option>
+                  <option>Full Growth Strategy</option>
+                  <option>Not Sure — Need Guidance</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="budget">Monthly Budget Range</label>
+                <select class="form-select" id="budget">
+                  <option value="" disabled selected>Select budget range...</option>
+                  <option>Under ₹25,000/mo</option>
+                  <option>₹25,000 – ₹75,000/mo</option>
+                  <option>₹75,000 – ₹1,50,000/mo</option>
+                  <option>₹1,50,000+/mo</option>
+                  <option>Let's discuss</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="message">Tell Us About Your Business *</label>
+                <textarea class="form-control" id="message" rows="4" placeholder="What's your biggest marketing challenge? What goals are you working toward?" required></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-marina-primary w-100 justify-content-center" style="padding:16px;">
+                  Send My Free Audit Request <i class="bi bi-arrow-right"></i>
+                </button>
+                <p class="text-center mt-2" style="font-size:0.75rem; color:var(--muted);">No commitment required. We'll get back to you within 24 hours.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==============================
+     CTA BANNER
+============================== -->
+<section class="cta-banner">
+  <div class="container position-relative" style="z-index:1;">
+    <div class="reveal">
+      <p style="font-size:0.7rem; letter-spacing:4px; text-transform:uppercase; color:rgba(255,94,58,0.8); margin-bottom:1rem; font-weight:600;">Ready to Begin?</p>
+      <h2>Let's Build a Brand<br>That <em>Commands</em> Your Market.</h2>
+      <p>Whether you're evolving an established business or starting fresh, Marina brings clarity, courage, and craft to your growth journey.</p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a href="#contact" class="btn-marina-primary">Start a Project →</a>
+        <a href="#portfolio" class="btn-marina-outline" style="color:#fff; border-color:rgba(255,255,255,0.3);">See Our Work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==============================
+     FOOTER
+============================== -->
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="row g-5">
+      <!-- Brand -->
+      <div class="col-lg-4">
+        <div class="footer-brand-name">Marina<span>.</span></div>
+        <p class="footer-desc">We help small to mid-scale businesses grow by attracting targeted customers through bold branding and data-driven marketing.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-link" aria-label="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="col-sm-6 col-lg-2">
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Campaign Creation</a></li>
+          <li><a href="#services">Social Media</a></li>
+          <li><a href="#services">Brand Identity</a></li>
+          <li><a href="#services">Performance Ads</a></li>
+          <li><a href="#services">SEO Strategy</a></li>
+          <li><a href="#services">Growth Strategy</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div class="col-sm-6 col-lg-2">
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#process">How We Work</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#testimonials">Client Stories</a></li>
+          <li><a href="#blog">Insights Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-lg-4">
+        <div class="footer-col-title">Growth Tips, Weekly</div>
+        <p style="font-size:0.85rem; color:rgba(255,255,255,0.45); margin-bottom:1.2rem; line-height:1.6;">Join 2,400+ business owners getting actionable marketing insights every week.</p>
+        <div class="footer-newsletter-form">
+          <input type="email" placeholder="your@email.com" aria-label="Email for newsletter" />
+          <button type="button">Subscribe</button>
+        </div>
+        <p style="font-size:0.72rem; color:rgba(255,255,255,0.3); margin-top:10px;">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container d-flex justify-content-between flex-wrap gap-2">
+      <p>© 2026 Marina Branding Agency. All rights reserved.</p>
+      <p>
+        <a href="#" style="color:rgba(255,255,255,0.35); margin-right:16px; font-size:0.78rem; transition:color 0.2s;" onmouseover="this.style.color='#FF5E3A'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">Privacy Policy</a>
+        <a href="#" style="color:rgba(255,255,255,0.35); font-size:0.78rem; transition:color 0.2s;" onmouseover="this.style.color='#FF5E3A'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">Terms of Service</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  /* ==============================
+     NAVBAR SCROLL
+  ============================== */
+  const header = document.getElementById('mainHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  /* ==============================
+     SMOOTH ACTIVE NAV
+  ============================== */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+
+  const activateNav = () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  };
+  window.addEventListener('scroll', activateNav);
+
+  /* ==============================
+     SCROLL REVEAL
+  ============================== */
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => revealObserver.observe(el));
+
+  /* ==============================
+     COUNTER ANIMATION
+  ============================== */
+  const counters = document.querySelectorAll('.counter');
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      const duration = 1600;
+      const start = performance.now();
+
+      const update = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target);
+        if (progress < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+      countObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => countObserver.observe(c));
+
+  /* ==============================
+     PORTFOLIO FILTER
+  ============================== */
+  const filterPills = document.querySelectorAll('.filter-pill');
+  const caseCols = document.querySelectorAll('.case-col');
+
+  filterPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      filterPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+
+      const cat = pill.dataset.cat;
+      caseCols.forEach(col => {
+        const match = cat === 'all' || col.dataset.cat === cat;
+        col.querySelector('.case-card').classList.toggle('hidden', !match);
+        col.style.display = match ? 'block' : 'none';
+      });
+    });
+  });
+
+  /* ==============================
+     FAQ ACCORDION
+  ============================== */
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      document.querySelectorAll('.faq-q').forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+      // Open clicked
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ==============================
+     CONTACT FORM SUBMIT
+  ============================== */
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type="submit"]');
+    const original = btn.innerHTML;
+    btn.innerHTML = '<i class="bi bi-check-circle"></i> Message Sent! We\'ll be in touch soon.';
+    btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = original;
+      btn.style.background = '';
+      btn.disabled = false;
+      this.reset();
+    }, 4000);
+  });
+
+  /* ==============================
+     MOBILE NAV AUTO-CLOSE
+  ============================== */
+  document.querySelectorAll('.navbar-nav .nav-link, .navbar-collapse .btn-marina-primary').forEach(link => {
+    link.addEventListener('click', () => {
+      const collapse = document.getElementById('navMenu');
+      const bsCollapse = bootstrap.Collapse.getInstance(collapse);
+      if (bsCollapse) bsCollapse.hide();
+    });
+  });
+</script>
+
+</body>
+</html>

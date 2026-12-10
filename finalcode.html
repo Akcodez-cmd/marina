@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marina — Branding Agency</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0A1A3A;
+      --accent: #FF5E3A;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--navy);
+      background: #fff;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    /* ================= HEADER ================= */
+
+    .main-header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: transparent; /* 🔥 IMPORTANT */
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .main-header.scrolled {
+      backdrop-filter: blur(18px) saturate(120%);
+      background: rgba(255, 250, 246, 0.10);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    }
+
+    .header-container {
+      max-width: 1300px;
+      margin: auto;
+      padding: 14px 24px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+    }
+
+    .brand img {
+      height: 46px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 42px;
+    }
+
+    .nav a {
+      font-size: 15px;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #ff7a4d, #ff3a2f);
+      transition: width 0.3s ease;
+    }
+
+    .nav a.active::after,
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    .cta-btn {
+      padding: 12px 26px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #ff7a4d, #ff3a2f);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 14px 40px rgba(255, 94, 58, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 50px rgba(255, 94, 58, 0.45);
+    }
+
+    /* ================= HERO ================= */
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+
+      background:
+        linear-gradient(
+          90deg,
+          rgba(255,255,255,0.01) 0%,
+          rgba(255,255,255,0.01) 35%,
+          rgba(255,255,255,0.01) 60%,
+          rgba(255,255,255,0.01) 100%
+        ),
+        url("assets/images/hero-3d-bg.jpg") top center / cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        700px 450px at 70% 50%,
+        rgba(255,255,255,0.05),
+        transparent 60%
+      );
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      margin-top: calc(100px + 8vh);
+      max-width: 650px;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 6px 30px rgba(0,0,0,0.06);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: rgba(10,26,58,0.4);
+    }
+
+    .hero h1 {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero h1::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.4em;
+      width: 3px;
+      height: 60%;
+      background: linear-gradient(
+        to bottom,
+        rgba(255,94,58,0.5),
+        rgba(255,94,58,0.08)
+      );
+    }
+
+    .hero h1 span {
+      display: block;
+      font-size: clamp(3.4rem, 6.5vw, 5.6rem);
+      line-height: 1.05;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      max-width: 420px;
+      opacity: 0.75;
+      margin-left: 12px;
+      margin-bottom: 2.2rem;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 36px;
+      font-weight: 600;
+      box-shadow: 0 18px 50px rgba(10,26,58,0.35);
+      display: inline-block;
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        display: none;
+      }
+
+      .hero-inner {
+        margin-top: 120px;
+      }
+
+      .hero h1 span {
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="main-header">
+  <div class="header-container">
+    <div class="brand">
+      <img src="assets/images/no_bg.png" alt="Marina Branding Agency">
+    </div>
+
+    <nav class="nav">
+      <a href="#" class="active">Home</a>
+      <a href="#">Our Approach</a>
+      <a href="#">Process</a>
+    </nav>
+
+    <a href="#" class="cta-btn">Start a Project →</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="eyebrow">A Branding Collective</div>
+
+    <h1>
+      <span>Legacy</span>
+      <span>Meets</span>
+      <span>Revolution</span>
+    </h1>
+
+    <p>We design brands that honor the past and dominate the future.</p>
+
+    <a href="#" class="btn-primary">Start a Project</a>
+  </div>
+</section>
+
+<script>
+  const header = document.querySelector('.main-header');
+
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  });
+</script>
+
+</body>
+</html>
